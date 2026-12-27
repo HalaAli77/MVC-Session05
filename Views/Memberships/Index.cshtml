@@ -1,0 +1,17 @@
+@model IEnumerable<Membership>
+@{ ViewData["Title"] = "Memberships"; }
+<h1>Memberships</h1><p><a class="button" asp-action="Create">Create Membership</a></p>
+<table><thead><tr><th>Member</th><th>Plan</th><th>Start</th><th>End</th><th>Status</th><th>Action</th></tr></thead><tbody>
+@foreach (var item in Model)
+{
+<tr>
+<td>@item.Member?.Name</td><td>@item.Plan?.Name</td><td>@item.StartDate.ToShortDateString()</td><td>@item.EndDate.ToShortDateString()</td>
+<td>@(item.IsActive ? "Active" : "Expired")</td>
+<td>
+@if (item.IsActive) {
+<form asp-action="Cancel" asp-route-id="@item.Id" method="post"><button type="submit">Cancel</button></form>
+}
+</td>
+</tr>
+}
+</tbody></table>

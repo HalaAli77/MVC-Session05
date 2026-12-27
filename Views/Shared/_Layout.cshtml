@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gym Management</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <h2>Gym Management</h2>
+        <nav>
+            <a asp-controller="Members" asp-action="Index">Members</a>
+            <a asp-controller="Plans" asp-action="Index">Plans</a>
+            <a asp-controller="Memberships" asp-action="Index">Memberships</a>
+            <a asp-controller="Sessions" asp-action="Index">Sessions</a>
+        </nav>
+    </header>
+    <main>@RenderBody()</main>
+</body>
+</html>

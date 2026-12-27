@@ -1,0 +1,10 @@
+@model GymSession
+@{ ViewData["Title"] = "Session Details"; }
+<h1>Session Details</h1>
+<p><b>Description:</b> @Model.Description</p>
+<p><b>Trainer:</b> @Model.Trainer?.Name</p>
+<p><b>Start:</b> @Model.StartDate</p>
+<p><b>End:</b> @Model.EndDate</p>
+<p><b>Capacity:</b> @Model.Capacity</p>
+<p><b>Status:</b> @Model.Status</p>
+<a asp-action="Index">Back</a>

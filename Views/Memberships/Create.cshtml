@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "Create Membership"; }
+<h1>Create Membership</h1>
+<form asp-action="Create" method="post">
+<div asp-validation-summary="All" class="error"></div>
+<label>Member</label><select name="memberId" asp-items="ViewBag.Members"><option value="">Choose member</option></select>
+<label>Plan</label><select name="planId" asp-items="ViewBag.Plans"><option value="">Choose plan</option></select>
+<label>Start Date</label><input type="date" name="startDate" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+<button type="submit">Save</button><a asp-action="Index">Back</a>
+</form>

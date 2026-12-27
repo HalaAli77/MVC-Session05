@@ -1,0 +1,8 @@
+@model GymSession
+@{ ViewData["Title"] = "Edit Session"; }
+<h1>Edit Session</h1>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+<input type="hidden" asp-for="Id" />
+<partial name="_Form" model="Model" />
+<button type="submit">Save Changes</button><a asp-action="Index">Back</a>
+</form>

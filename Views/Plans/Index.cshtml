@@ -1,0 +1,6 @@
+@model IEnumerable<Plan>
+@{ ViewData["Title"] = "Plans"; }
+<h1>Plans</h1><p><a class="button" asp-action="Create">Add Plan</a></p>
+<table><thead><tr><th>Name</th><th>Duration (days)</th><th>Price</th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td>@item.Name</td><td>@item.DurationDays</td><td>@item.Price</td></tr> }
+</tbody></table>

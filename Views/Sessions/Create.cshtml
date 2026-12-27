@@ -1,0 +1,7 @@
+@model GymSession
+@{ ViewData["Title"] = "Create Session"; }
+<h1>Create Session</h1>
+<form asp-action="Create" method="post">
+<partial name="_Form" model="Model" />
+<button type="submit">Save</button><a asp-action="Index">Back</a>
+</form>

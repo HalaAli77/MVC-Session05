@@ -1,0 +1,22 @@
+@model IEnumerable<Member>
+@{ ViewData["Title"] = "Members"; }
+<h1>Members</h1>
+<p><a class="button" asp-action="Create">Add Member</a></p>
+<table>
+<thead><tr><th>Photo</th><th>Name</th><th>Phone</th><th>Action</th></tr></thead>
+<tbody>
+@foreach (var item in Model)
+{
+<tr>
+<td>
+@if (!string.IsNullOrEmpty(item.Photo)) { <img class="member-photo" src="@Url.Action("Picture", new { name = item.Photo })" alt="Member photo" /> }
+</td>
+<td>@item.Name</td><td>@item.Phone</td>
+<td>
+<form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Delete this member?');">
+<button type="submit">Delete</button>
+</form>
+</td>
+</tr>
+}
+</tbody></table>

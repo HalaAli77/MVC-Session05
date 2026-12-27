@@ -1,0 +1,11 @@
+@model Member
+@{ ViewData["Title"] = "Add Member"; }
+<h1>Add Member</h1>
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+<div asp-validation-summary="All" class="error"></div>
+<label asp-for="Name"></label><input asp-for="Name" /><span asp-validation-for="Name" class="error"></span>
+<label asp-for="Phone"></label><input asp-for="Phone" /><span asp-validation-for="Phone" class="error"></span>
+<label>Photo</label><input type="file" name="photoFile" accept=".jpg,.jpeg,.png" />
+<button type="submit">Save</button>
+<a asp-action="Index">Back</a>
+</form>
